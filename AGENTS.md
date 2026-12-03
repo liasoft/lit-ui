@@ -1,4 +1,4 @@
-# Project guidance for Codex
+# lit-ui
 
 Read `README.md` for the project architecture and usage. This is a TypeScript/Lit
 Bootstrap 5 component library; components render into light DOM and use global
@@ -8,7 +8,7 @@ Before component or demo work, read
 `plugins/lit-ui/skills/overview/SKILL.md`, then the relevant family skill under
 `plugins/lit-ui/skills/<family>/SKILL.md`. Families are primitives, layout,
 feedback, table, form, dashboard, settings, auth, and editors. These plugin files
-are the shared knowledge source for Claude and Codex. Repository skills under
+are the shared knowledge source. Repository skills under
 `.agents/skills/lit-ui-<family>/` (including `lit-ui-overview`) are thin adapters;
 update the shared sources when component guidance changes. Resolve references
 relative to the source document, not its adapter.
@@ -33,6 +33,3 @@ consumer-visible changes, list each as its own Conventional Commit between
 `BEGIN_COMMIT_OVERRIDE` and `END_COMMIT_OVERRIDE` in the PR body. If an upgrade
 needs action from consumers, add an "Upgrading" note to the release PR's
 `CHANGELOG.md` entry before merging it.
-
-Preserve the Claude plugin and marketplace configuration. Before editing a
-subdirectory, read any nested agent guidance and applicable scoped rules.
