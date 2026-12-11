@@ -160,6 +160,8 @@ export class LiaAppShell extends LiaElement {
   @property({ converter: flag, attribute: 'footer-show-version' }) footerShowVersion = true;
   @property({ type: String, attribute: 'footer-logo' }) footerLogo = '';
   @property({ type: String, attribute: 'footer-note' }) footerNote = '';
+  /** Accessible name of the footer landmark, for localisation. */
+  @property({ type: String, attribute: 'footer-label' }) footerLabel = 'Footer';
 
   /* -- content ---------------------------------------------------------- */
 
@@ -299,6 +301,7 @@ export class LiaAppShell extends LiaElement {
                   logo-src="${this.footerLogo}"
                   logo-alt="${this.brandLabel}"
                   note="${this.footerNote}"
+                  label="${this.footerLabel}"
                   .showVersion="${this.footerShowVersion}"
                   .links="${this.footerLinks}"
                 ></lia-footer>`

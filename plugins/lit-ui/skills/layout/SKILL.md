@@ -166,7 +166,7 @@ ActionDescriptor: { id?, label?, icon?, href?, variant?, size?, confirm?, modal?
 | `home-href`, `home-label` | string | empty href hides home link |
 | `search-enabled`, `search-placeholder`, `.searchResults`, `search-loading`, `search-error` | — | controlled search: assign results after `lia-search` |
 | `.banners` | `AlertMessage[]` | full-bleed strips above the navbar |
-| `show-footer`, `footer-text`, `.footerLinks`, `footer-version`, `footer-note`, `footer-logo` | — | footer passthrough |
+| `show-footer`, `footer-text`, `.footerLinks`, `footer-version`, `footer-note`, `footer-logo`, `footer-label` | — | footer passthrough |
 | `content-class` | string | content padding; auto: none for `lia-page`, else `p-3 p-lg-5` |
 | `collapsed-sidebar`, `show-theme-toggle`, `.themeLabels`, `.navExtra` | — | start collapsed; theme switcher and its `ThemeToggleLabels` `{label?, light?, dark?, auto?}`; extra utility-nav content |
 

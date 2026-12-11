@@ -16,12 +16,14 @@ class CssStyleDirective extends Directive {
 
   constructor(partInfo: PartInfo) {
     super(partInfo);
+    // Text around the binding (even a space) or a second binding makes Lit write the attribute as a string.
     if (
       partInfo.type !== PartType.ATTRIBUTE ||
       partInfo.name !== 'style' ||
-      (partInfo.strings?.length ?? 0) > 2
+      (partInfo.strings?.length ?? 2) > 2 ||
+      (partInfo.strings ?? []).some((text) => text !== '')
     ) {
-      throw new Error('`cssStyle` must be the only binding in a `style` attribute.');
+      throw new Error('`cssStyle` must be the only content of a `style` attribute, without text around it.');
     }
   }
 
