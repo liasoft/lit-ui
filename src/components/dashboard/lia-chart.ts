@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import { renderSpinner } from '../primitives/lia-spinner.js';
 
@@ -231,7 +231,7 @@ export class LiaChart extends LiaElement {
     return html`
       <div
         class="lia-chart-canvas position-relative"
-        style=${styleMap({ height: `${this.height}px` })}
+        style=${cssStyle({ height: `${this.height}px` })}
       >
         <canvas role="img" aria-label=${this.label}></canvas>
         ${this.status === 'loading'

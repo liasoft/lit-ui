@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import { cx } from '../../core/utils.js';
 import { flag } from '../layout/flag.js';
@@ -619,7 +619,7 @@ export class LiaDiffView extends LiaElement {
             </div>`
           : html`<div
               class="lia-code-scroll"
-              style=${styleMap(this.maxHeight ? { maxHeight: this.maxHeight } : {})}
+              style=${cssStyle(this.maxHeight ? { maxHeight: this.maxHeight } : {})}
               tabindex="0"
               role="region"
               aria-label=${this.strings.caption}

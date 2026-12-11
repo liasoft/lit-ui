@@ -1,7 +1,7 @@
 import { html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import type { NavItem } from '../../core/types.js';
 import { renderRich } from '../../core/utils.js';
@@ -81,7 +81,7 @@ export class LiaBreadcrumb extends LiaElement {
     const styles = this.divider ? { '--bs-breadcrumb-divider': `'${this.divider}'` } : {};
 
     return html`<nav aria-label="${this.label}">
-      <ol class="breadcrumb ${this.listClass}" style=${styleMap(styles)}>
+      <ol class="breadcrumb ${this.listClass}" style=${cssStyle(styles)}>
         ${this.homeHref
           ? html`<li class="breadcrumb-item">
               <a

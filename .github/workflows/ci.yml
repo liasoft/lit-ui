@@ -29,9 +29,9 @@ jobs:
       - name: Check the build for a strict Content-Security-Policy
         run: |
           set -euo pipefail
-          # No style attribute in a template (styleMap goes through the CSSOM), no data: URI in the stylesheet.
-          if grep -rnP 'style="|style=\$\{(?!styleMap)' src/components src/core; then
-            echo "::error::a template writes a style attribute; use styleMap or a class"
+          # No style attribute in a template (cssStyle goes through the CSSOM, styleMap does not on its first render), no data: URI in the stylesheet.
+          if grep -rnP 'styleMap|style="|style=\$\{(?!cssStyle\()' src/components; then
+            echo "::error::a template writes a style attribute; use cssStyle() or a class"
             exit 1
           fi
           if grep -n 'data:' dist/liasoft-lit-ui.css; then

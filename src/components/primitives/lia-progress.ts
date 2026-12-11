@@ -1,6 +1,6 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { Popover } from 'bootstrap';
 import { LiaElement } from '../../core/base-element.js';
 import { cx } from '../../core/utils.js';
@@ -165,7 +165,7 @@ export class LiaProgress extends LiaElement {
           this.striped && 'progress-bar-striped',
           this.animated && 'progress-bar-animated'
         )}
-        style=${styleMap({ width: `${value}%` })}
+        style=${cssStyle({ width: `${value}%` })}
       >
         ${options.primary ? this.label : ''}
       </div>

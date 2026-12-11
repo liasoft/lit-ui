@@ -1,7 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import type { AlertMessage, IconName, NavItem } from '../../core/types.js';
 import { cx, renderRich } from '../../core/utils.js';
@@ -9,7 +9,7 @@ import { LightSlot } from '../primitives/light-slot.js';
 import { flag } from '../layout/flag.js';
 import '../feedback/alert.js';
 import '../layout/theme-toggle.js';
-import type { ThemeToggleLabels } from '../layout/theme-toggle.js';
+import { DEFAULT_THEME_LABELS, type ThemeToggleLabels } from '../layout/theme-toggle.js';
 
 /**
  * The centred card the sign-in pages share.
@@ -181,14 +181,14 @@ export class LiaAuthLayout extends LiaElement {
     >
       <div class="container">
         <div class="row justify-content-center">
-          <div class="col-12 lia-auth-column" style=${styleMap({ maxWidth: `${this.maxWidth}px` })}>
+          <div class="col-12 lia-auth-column" style=${cssStyle({ maxWidth: `${this.maxWidth}px` })}>
             ${this.showThemeToggle
               ? html`<div class="lia-auth-tools d-flex justify-content-end">
                   <lia-theme-toggle
-                    label=${this.themeLabels.label ?? this.themeLabel}
-                    light-label=${ifDefined(this.themeLabels.light)}
-                    dark-label=${ifDefined(this.themeLabels.dark)}
-                    auto-label=${ifDefined(this.themeLabels.auto)}
+                    .label=${this.themeLabels.label ?? this.themeLabel}
+                    .lightLabel=${this.themeLabels.light ?? DEFAULT_THEME_LABELS.light}
+                    .darkLabel=${this.themeLabels.dark ?? DEFAULT_THEME_LABELS.dark}
+                    .autoLabel=${this.themeLabels.auto ?? DEFAULT_THEME_LABELS.auto}
                   ></lia-theme-toggle>
                 </div>`
               : nothing}

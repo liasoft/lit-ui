@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import { cx, uid } from '../../core/utils.js';
 import type { IconName, Variant } from '../../core/types.js';
@@ -471,7 +471,7 @@ export class LiaFileTree extends LiaElement {
 
       <div
         class=${cx(this.maxHeight && 'overflow-auto')}
-        style=${styleMap(this.maxHeight ? { maxHeight: this.maxHeight } : {})}
+        style=${cssStyle(this.maxHeight ? { maxHeight: this.maxHeight } : {})}
       >
         ${
           roots.length === 0

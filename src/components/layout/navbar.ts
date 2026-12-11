@@ -12,7 +12,7 @@ import { LightContent } from './light-content.js';
 import { flag } from './flag.js';
 import './global-search.js';
 import './theme-toggle.js';
-import type { ThemeToggleLabels } from './theme-toggle.js';
+import { DEFAULT_THEME_LABELS, type ThemeToggleLabels } from './theme-toggle.js';
 
 /**
  * The top bar: sidebar toggler, brand block sized to the sidebar, the global
@@ -317,10 +317,10 @@ export class LiaNavbar extends LiaElement {
               ? html`<li class="nav-item">
                   <lia-theme-toggle
                     nav-link
-                    label=${ifDefined(this.themeLabels.label)}
-                    light-label=${ifDefined(this.themeLabels.light)}
-                    dark-label=${ifDefined(this.themeLabels.dark)}
-                    auto-label=${ifDefined(this.themeLabels.auto)}
+                    .label=${this.themeLabels.label ?? DEFAULT_THEME_LABELS.label}
+                    .lightLabel=${this.themeLabels.light ?? DEFAULT_THEME_LABELS.light}
+                    .darkLabel=${this.themeLabels.dark ?? DEFAULT_THEME_LABELS.dark}
+                    .autoLabel=${this.themeLabels.auto ?? DEFAULT_THEME_LABELS.auto}
                   ></lia-theme-toggle>
                 </li>`
               : nothing}
