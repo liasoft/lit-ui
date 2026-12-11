@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.3.0](https://github.com/liasoft/lit-ui/compare/v0.2.0...v0.3.0) (2026-12-11)
+
+
+### Features
+
+* @liasoft/lit-ui/core exports initTheme, base classes and types without registering elements ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+* brand-show-label shows the brand label next to the logo in lia-app-shell and lia-navbar ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+* cssStyle() sets inline styles through the CSSOM from the first render, for templates under a strict Content-Security-Policy ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+* footer-label localises the footer landmark of lia-app-shell ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+* the layout family registers lia-auth-layout, so a sign-in page does not pull the auth forms ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+* the published stylesheet loads Bootstrap's icons from dist/icons instead of data: URIs ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+* themeLabels localises the colour-scheme switcher of lia-app-shell, lia-navbar and lia-auth-layout ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+
+
+### Bug Fixes
+
+* lia-auth-layout shows the brand under the logo when both are set ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+* templates write no style attribute, so the kit runs under a strict Content-Security-Policy ([3888529](https://github.com/liasoft/lit-ui/commit/3888529dcaa20941a1d47116d02945a3e36cd4dd))
+
 ## [0.2.0](https://github.com/liasoft/lit-ui/compare/v0.1.3...v0.2.0) (2026-10-26)
 
 
