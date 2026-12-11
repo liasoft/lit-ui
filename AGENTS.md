@@ -33,3 +33,9 @@ consumer-visible changes, list each as its own Conventional Commit between
 `BEGIN_COMMIT_OVERRIDE` and `END_COMMIT_OVERRIDE` in the PR body. If an upgrade
 needs action from consumers, add an "Upgrading" note to the release PR's
 `CHANGELOG.md` entry before merging it.
+
+Every change to `main`, including release-please's release PR, goes through a
+pull request with a green `build` check and one approval; there is no bypass,
+not even for admins. Post `/review` in the ready PR to get the approval from
+`liasoft-review[bot]`, then squash-merge. The bot reviews only branches in this
+repository requested by the Liasoft team, never PRs from forks.
