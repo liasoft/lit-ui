@@ -81,7 +81,7 @@ export class LiaBreadcrumb extends LiaElement {
     const styles = this.divider ? { '--bs-breadcrumb-divider': `'${this.divider}'` } : {};
 
     return html`<nav aria-label="${this.label}">
-      <ol class="breadcrumb ${this.listClass}" style="${styleMap(styles)}">
+      <ol class="breadcrumb ${this.listClass}" style=${styleMap(styles)}>
         ${this.homeHref
           ? html`<li class="breadcrumb-item">
               <a

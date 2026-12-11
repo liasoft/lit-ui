@@ -32,6 +32,7 @@
   "files": [
     "dist",
     "src",
+    "scripts/extract-css-icons.mjs",
     "plugins/lit-ui/skills"
   ],
   "sideEffects": [
@@ -48,7 +49,7 @@
     "dev": "vite",
     "build": "npm run build:lib && npm run build:demo",
     "build:lib": "vite build --mode lib && npm run build:css && tsc -p tsconfig.build.json",
-    "build:css": "sass --load-path=node_modules --style=compressed --no-source-map --quiet-deps --silence-deprecation=import,global-builtin,color-functions src/styles/bundle.scss dist/liasoft-lit-ui.css && node -e \"require('node:fs').cpSync('node_modules/@fortawesome/fontawesome-free/webfonts','dist/webfonts',{recursive:true})\"",
+    "build:css": "sass --load-path=node_modules --style=compressed --no-source-map --quiet-deps --silence-deprecation=import,global-builtin,color-functions src/styles/bundle.scss dist/liasoft-lit-ui.css && node -e \"require('node:fs').cpSync('node_modules/@fortawesome/fontawesome-free/webfonts','dist/webfonts',{recursive:true})\" && node scripts/extract-css-icons.mjs",
     "build:demo": "vite build --mode demo",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

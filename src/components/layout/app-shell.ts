@@ -15,6 +15,7 @@ import { LightContent } from './light-content.js';
 import { renderLayoutActions } from './internal.js';
 import { flag } from './flag.js';
 import type { FooterLink } from './footer.js';
+import type { ThemeToggleLabels } from './theme-toggle.js';
 import './navbar.js';
 import './sidebar.js';
 import './sub-sidebar.js';
@@ -109,6 +110,8 @@ export class LiaAppShell extends LiaElement {
 
   @property({ type: String, attribute: 'brand-label' }) brandLabel = 'App';
   @property({ type: String, attribute: 'brand-logo' }) brandLogo = '';
+  /** Show the brand label as text next to the logo. */
+  @property({ converter: flag, attribute: 'brand-show-label' }) brandShowLabel = false;
   @property({ type: String, attribute: 'brand-href' }) brandHref = '#';
 
   /* -- user ------------------------------------------------------------- */
@@ -137,6 +140,8 @@ export class LiaAppShell extends LiaElement {
   @property({ attribute: false }) navExtra?: unknown;
 
   @property({ converter: flag, attribute: 'show-theme-toggle' }) showThemeToggle = true;
+  /** Labels of the navbar's colour-scheme switcher, for localisation. */
+  @property({ attribute: false }) themeLabels: ThemeToggleLabels = {};
 
   /* -- banners ---------------------------------------------------------- */
 
@@ -253,6 +258,7 @@ export class LiaAppShell extends LiaElement {
       <lia-navbar
         brand-label="${this.brandLabel}"
         brand-logo="${this.brandLogo}"
+        .brandShowLabel="${this.brandShowLabel}"
         brand-href="${this.brandHref}"
         sidebar-id="${this.sidebarId}"
         toggler-label="${this.togglerLabel}"
@@ -266,6 +272,7 @@ export class LiaAppShell extends LiaElement {
         .searchLoading="${this.searchLoading}"
         .searchError="${this.searchError}"
         .showThemeToggle="${this.showThemeToggle}"
+        .themeLabels="${this.themeLabels}"
         .user="${this.user}"
         .userMenu="${this.userMenu}"
         .extra="${this.navExtra}"

@@ -11,6 +11,15 @@ const ICONS: Record<ColorScheme, string> = {
   auto: 'fa-solid fa-circle-half-stroke',
 };
 
+/** Localised labels for a switcher that another element renders (navbar, app shell, auth layout). */
+export interface ThemeToggleLabels {
+  /** Accessible name of the trigger. */
+  label?: string;
+  light?: string;
+  dark?: string;
+  auto?: string;
+}
+
 /**
  * Light / dark / auto colour-scheme switcher, wired to `core/theme.ts`.
  *

@@ -419,7 +419,7 @@ export class LiaLogViewer extends LiaElement {
     const strings = this.strings;
     const active = new Set(this.shownLevels);
     return html`<div class="d-flex flex-wrap align-items-center gap-2">
-      <div class="input-group input-group-sm" style="width: 15rem">
+      <div class="input-group input-group-sm lia-log-filter">
         <span class="input-group-text" id="${this.instanceId}-filter-icon">
           ${renderIcon('fa-solid fa-filter')}
         </span>

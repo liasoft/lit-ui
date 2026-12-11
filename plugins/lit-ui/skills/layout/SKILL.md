@@ -161,14 +161,14 @@ ActionDescriptor: { id?, label?, icon?, href?, variant?, size?, confirm?, modal?
 |---|---|---|
 | `.navItems` / `.subNavItems` | `NavItem[]` | primary rail / right rail (empty hides it) |
 | `sub-nav-title`, `sub-nav-sticky` | string, bool | right-rail heading; keep in view on scroll |
-| `brand-label`, `brand-logo`, `brand-href` | string | brand block |
+| `brand-label`, `brand-logo`, `brand-href`, `brand-show-label` | string, bool | brand block; `brand-show-label` shows the label next to the logo |
 | `.user`, `.userMenu`, `logout-href` | — | account dropdown; empty href → pure `lia-logout` button |
 | `home-href`, `home-label` | string | empty href hides home link |
 | `search-enabled`, `search-placeholder`, `.searchResults`, `search-loading`, `search-error` | — | controlled search: assign results after `lia-search` |
 | `.banners` | `AlertMessage[]` | full-bleed strips above the navbar |
 | `show-footer`, `footer-text`, `.footerLinks`, `footer-version`, `footer-note`, `footer-logo` | — | footer passthrough |
 | `content-class` | string | content padding; auto: none for `lia-page`, else `p-3 p-lg-5` |
-| `collapsed-sidebar`, `show-theme-toggle`, `.navExtra` | — | start collapsed; theme switcher; extra utility-nav content |
+| `collapsed-sidebar`, `show-theme-toggle`, `.themeLabels`, `.navExtra` | — | start collapsed; theme switcher and its `ThemeToggleLabels` `{label?, light?, dark?, auto?}`; extra utility-nav content |
 
 Methods: `appendContent(node)`, `clearContent()`, `toggleSidebar(show?)`. Events bubbling out: `lia-navigate` (cancelable), `lia-search`, `lia-action`, `lia-logout`, `lia-dismiss`.
 

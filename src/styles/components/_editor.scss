@@ -83,6 +83,11 @@
 	-webkit-user-select: none;
 }
 
+// The level filter beside the toolbar buttons keeps a fixed width.
+.lia-log-filter {
+	width: 15rem;
+}
+
 // --- diff view -------------------------------------------------------------
 
 .lia-diff-table {

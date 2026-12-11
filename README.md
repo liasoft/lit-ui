@@ -41,6 +41,18 @@ The consequence: **load `styles.css` once, globally.** There is no per-component
 encapsulation, and your own CSS can reach kit internals — which is usually what you want
 in an admin UI, but it is a real trade-off worth knowing about.
 
+### Strict Content-Security-Policy
+
+The kit runs under a policy without `'unsafe-inline'` and without `data:` images, such as
+`default-src 'self'`. Templates never write a `style` attribute: dynamic sizes go through
+Lit's `styleMap`, which sets them through the CSSOM. The published `styles.css` references
+Bootstrap's form, toggler and close icons as files under `dist/icons/` instead of the
+`data:` URIs Bootstrap inlines, next to the Font Awesome fonts in `dist/webfonts/`; a bundler
+that follows `url()` emits both. A stylesheet you compile from the SCSS yourself (see
+[Theming](#theming)) still inlines Bootstrap's icons; run `node
+node_modules/@liasoft/lit-ui/scripts/extract-css-icons.mjs <your.css>` on it to move them
+into files as well.
+
 ---
 
 ## Claude Code

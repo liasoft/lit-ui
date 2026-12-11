@@ -26,6 +26,19 @@ jobs:
       - name: Build library
         run: npm run build:lib
 
+      - name: Check the build for a strict Content-Security-Policy
+        run: |
+          set -euo pipefail
+          # No style attribute in a template (styleMap goes through the CSSOM), no data: URI in the stylesheet.
+          if grep -rnP 'style="|style=\$\{(?!styleMap)' src/components src/core; then
+            echo "::error::a template writes a style attribute; use styleMap or a class"
+            exit 1
+          fi
+          if grep -n 'data:' dist/liasoft-lit-ui.css; then
+            echo "::error::dist/liasoft-lit-ui.css holds a data: URI"
+            exit 1
+          fi
+
       - name: Build demo
         run: npm run build:demo
 
