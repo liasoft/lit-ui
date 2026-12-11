@@ -23,8 +23,24 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Unit tests
+        run: npm test
+
       - name: Build library
         run: npm run build:lib
+
+      - name: Check the build for a strict Content-Security-Policy
+        run: |
+          set -euo pipefail
+          # No style attribute in a template (cssStyle goes through the CSSOM, styleMap does not on its first render), no data: URI in the stylesheet.
+          if grep -rnP 'styleMap|style="|style=\$\{(?!cssStyle\()' src/components; then
+            echo "::error::a template writes a style attribute; use cssStyle() or a class"
+            exit 1
+          fi
+          if grep -n 'data:' dist/liasoft-lit-ui.css; then
+            echo "::error::dist/liasoft-lit-ui.css holds a data: URI"
+            exit 1
+          fi
 
       - name: Build demo
         run: npm run build:demo

@@ -15,6 +15,7 @@
  * | `lia-global-search`  | debounced navbar search with a results panel       |
  * | `lia-theme-toggle`   | light / dark / auto colour-scheme switcher         |
  * | `lia-time-range`     | preset or absolute time picker for a dashboard    |
+ * | `lia-auth-layout`    | sign-in card outside the shell (also in `auth`) |
  * | `lia-breadcrumb`     | Bootstrap breadcrumb from a `NavItem[]` trail      |
  *
  * ```ts
@@ -40,3 +41,4 @@ export * from './global-search.js';
 export * from './theme-toggle.js';
 export * from './time-range.js';
 export * from './breadcrumb.js';
+export * from '../auth/auth-layout.js';

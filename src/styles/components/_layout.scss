@@ -83,6 +83,11 @@ lia-time-range {
   gap: 0.5rem;
 }
 
+// The absolute from/to form inside the preset dropdown.
+.lia-time-range-custom {
+  min-width: 17rem;
+}
+
 // Wordmark shown when no logo image is configured; sized like the logo slot.
 .lia-brand-label {
   display: inline-block;

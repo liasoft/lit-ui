@@ -12,6 +12,7 @@ import { LightContent } from './light-content.js';
 import { flag } from './flag.js';
 import './global-search.js';
 import './theme-toggle.js';
+import { DEFAULT_THEME_LABELS, type ThemeToggleLabels } from './theme-toggle.js';
 
 /**
  * The top bar: sidebar toggler, brand block sized to the sidebar, the global
@@ -53,6 +54,9 @@ export class LiaNavbar extends LiaElement {
 
   /** Logo image. When absent, {@link brandLabel} is rendered as text. */
   @property({ type: String, attribute: 'brand-logo' }) brandLogo = '';
+
+  /** Show {@link brandLabel} as text next to the logo instead of only as its alt text. */
+  @property({ converter: flag, attribute: 'brand-show-label' }) brandShowLabel = false;
 
   /** Where the brand block links to. */
   @property({ type: String, attribute: 'brand-href' }) brandHref = '#';
@@ -98,6 +102,9 @@ export class LiaNavbar extends LiaElement {
 
   /** Render the colour-scheme switcher. */
   @property({ converter: flag, attribute: 'show-theme-toggle' }) showThemeToggle = true;
+
+  /** Labels of the colour-scheme switcher, for localisation. */
+  @property({ attribute: false }) themeLabels: ThemeToggleLabels = {};
 
   /** Drop the bar's shadow — use it when a page heading sits directly below. */
   @property({ type: Boolean, attribute: 'no-shadow' }) noShadow = false;
@@ -175,13 +182,15 @@ export class LiaNavbar extends LiaElement {
   }
 
   private renderBrand(): unknown {
+    const lockup = this.brandLogo !== '' && this.brandShowLabel;
+    const label = html`<span class="lia-brand-label ${lockup ? 'ms-2' : 'ms-md-3'}">${this.brandLabel}</span>`;
     const inner = this.brandLogo
       ? html`<img
-          src="${this.brandLogo}"
-          alt="${this.brandLabel}"
-          class="lia-header-logo d-inline-block align-text-top ms-md-3"
-        />`
-      : html`<span class="lia-brand-label ms-md-3">${this.brandLabel}</span>`;
+            src="${this.brandLogo}"
+            alt="${lockup ? '' : this.brandLabel}"
+            class="lia-header-logo d-inline-block align-text-top ms-md-3"
+          />${lockup ? label : nothing}`
+      : label;
 
     return html`<a class="navbar-brand me-0 shadow-sm" href="${this.brandHref}">${inner}</a>`;
   }
@@ -306,7 +315,13 @@ export class LiaNavbar extends LiaElement {
               : nothing}
             ${this.showThemeToggle
               ? html`<li class="nav-item">
-                  <lia-theme-toggle nav-link></lia-theme-toggle>
+                  <lia-theme-toggle
+                    nav-link
+                    .label=${this.themeLabels.label ?? DEFAULT_THEME_LABELS.label}
+                    .lightLabel=${this.themeLabels.light ?? DEFAULT_THEME_LABELS.light}
+                    .darkLabel=${this.themeLabels.dark ?? DEFAULT_THEME_LABELS.dark}
+                    .autoLabel=${this.themeLabels.auto ?? DEFAULT_THEME_LABELS.auto}
+                  ></lia-theme-toggle>
                 </li>`
               : nothing}
             ${this.renderUserMenu()} ${this.renderLogout()}

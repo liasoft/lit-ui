@@ -129,8 +129,7 @@ export class LiaTimeRange extends LiaElement {
           ${this.presets.length > 0 ? html`<li><hr class="dropdown-divider my-1" /></li>` : nothing}
           <li>
             <form
-              class="px-3 pb-3 pt-1 d-flex flex-column gap-2"
-              style="min-width: 17rem"
+              class="lia-time-range-custom px-3 pb-3 pt-1 d-flex flex-column gap-2"
               @submit=${this.applyAbsolute}
             >
               <label class="form-label small mb-0" for="${this.instanceId}-from">

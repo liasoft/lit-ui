@@ -21,7 +21,7 @@ and existing decorator conventions.
 Use Node.js 22 as in CI and install dependencies with `npm ci`. For code changes,
 run `npm run typecheck`, `npm run build:lib`, and `npm run build:demo` as CI does.
 For UI changes, also inspect affected demo routes with `npm run dev` (port 5180).
-There is no automated test script. Documentation-only changes need path and
+`npm test` runs the unit tests of the core (Vitest, happy-dom); components have no automated tests. Documentation-only changes need path and
 format validation rather than application builds.
 
 `CHANGELOG.md` is for consumers and is written by release-please from the

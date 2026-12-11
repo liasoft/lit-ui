@@ -21,6 +21,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/liasoft-lit-ui.js"
     },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core.js"
+    },
     "./components/*": {
       "types": "./dist/components/*/index.d.ts",
       "import": "./dist/components/*.js"
@@ -32,6 +36,7 @@
   "files": [
     "dist",
     "src",
+    "scripts/extract-css-icons.mjs",
     "plugins/lit-ui/skills"
   ],
   "sideEffects": [
@@ -48,11 +53,12 @@
     "dev": "vite",
     "build": "npm run build:lib && npm run build:demo",
     "build:lib": "vite build --mode lib && npm run build:css && tsc -p tsconfig.build.json",
-    "build:css": "sass --load-path=node_modules --style=compressed --no-source-map --quiet-deps --silence-deprecation=import,global-builtin,color-functions src/styles/bundle.scss dist/liasoft-lit-ui.css && node -e \"require('node:fs').cpSync('node_modules/@fortawesome/fontawesome-free/webfonts','dist/webfonts',{recursive:true})\"",
+    "build:css": "sass --load-path=node_modules --style=compressed --no-source-map --quiet-deps --silence-deprecation=import,global-builtin,color-functions src/styles/bundle.scss dist/liasoft-lit-ui.css && node -e \"require('node:fs').cpSync('node_modules/@fortawesome/fontawesome-free/webfonts','dist/webfonts',{recursive:true})\" && node scripts/extract-css-icons.mjs",
     "build:demo": "vite build --mode demo",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build:lib"
+    "prepublishOnly": "npm run build:lib",
+    "test": "vitest run"
   },
   "dependencies": {
     "lit": "^3.3.0"
@@ -66,9 +72,11 @@
     "@types/bootstrap": "^5.2.10",
     "bootstrap": "^5.3.3",
     "chart.js": "^4.4.8",
+    "happy-dom": "21.0.4",
     "sass": "^1.85.1",
     "typescript": "^7.0.2",
-    "vite": "^8.2.1"
+    "vite": "^8.2.1",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=20"

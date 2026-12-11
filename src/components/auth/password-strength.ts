@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import type { Variant } from '../../core/types.js';
 import { cx } from '../../core/utils.js';
@@ -318,7 +319,7 @@ export class LiaPasswordStrength extends LiaElement {
       >
         <div
           class="progress-bar bg-${score.variant}"
-          style="width: ${score.percent}%"
+          style=${cssStyle({ width: `${score.percent}%` })}
         ></div>
       </div>
       ${this.showLabel

@@ -15,9 +15,12 @@ import { initTheme } from '@liasoft/lit-ui';
 initTheme();
 import '@liasoft/lit-ui';              // registers all 70 elements
 // or a subset: import '@liasoft/lit-ui/components/table';
+// with a subset, take initTheme(), base classes and types from '@liasoft/lit-ui/core' (registers nothing)
 ```
 
 **Light DOM, on purpose.** No shadow roots anywhere: Bootstrap's stylesheet, utility classes and JS plugins (Collapse, Dropdown, Modal, Popover) must see the rendered markup. Consequences: the stylesheet is loaded once globally, Bootstrap classes work inside every component, and the host page's CSS reaches kit internals. Do not attach shadow roots around kit elements or expect style encapsulation.
+
+**Strict CSP.** The kit works under `default-src 'self'` without `'unsafe-inline'` or `data:` images. Never write a `style` attribute in a template (`style="..."` or `style=${string}`); use a class or `cssStyle()` from the core, which sets styles through the CSSOM (Lit's `styleMap` writes its first render as a blocked `style` attribute). The prebuilt `styles.css` loads Bootstrap's icons from `dist/icons/`; the app's bundler must not inline them again (Vite `build.assetsInlineLimit`, Bun always inlines CSS `url()`), and a stylesheet compiled from the SCSS needs `scripts/extract-css-icons.mjs` for the same result.
 
 ## Families — which skill to load
 

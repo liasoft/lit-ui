@@ -11,6 +11,23 @@ const ICONS: Record<ColorScheme, string> = {
   auto: 'fa-solid fa-circle-half-stroke',
 };
 
+/** Localised labels for a switcher that another element renders (navbar, app shell, auth layout). */
+export interface ThemeToggleLabels {
+  /** Accessible name of the trigger. */
+  label?: string;
+  light?: string;
+  dark?: string;
+  auto?: string;
+}
+
+/** The switcher's own English labels, also used where `ThemeToggleLabels` leaves one out. */
+export const DEFAULT_THEME_LABELS: Required<ThemeToggleLabels> = {
+  label: 'Colour scheme',
+  light: 'Light',
+  dark: 'Dark',
+  auto: 'Auto',
+};
+
 /**
  * Light / dark / auto colour-scheme switcher, wired to `core/theme.ts`.
  *
@@ -41,12 +58,12 @@ export class LiaThemeToggle extends LiaElement {
   /** Style the trigger as a navbar link rather than a button. */
   @property({ type: Boolean, attribute: 'nav-link' }) navLink = false;
 
-  @property({ type: String, attribute: 'light-label' }) lightLabel = 'Light';
-  @property({ type: String, attribute: 'dark-label' }) darkLabel = 'Dark';
-  @property({ type: String, attribute: 'auto-label' }) autoLabel = 'Auto';
+  @property({ type: String, attribute: 'light-label' }) lightLabel = DEFAULT_THEME_LABELS.light;
+  @property({ type: String, attribute: 'dark-label' }) darkLabel = DEFAULT_THEME_LABELS.dark;
+  @property({ type: String, attribute: 'auto-label' }) autoLabel = DEFAULT_THEME_LABELS.auto;
 
   /** Accessible name of the trigger. */
-  @property({ type: String }) label = 'Colour scheme';
+  @property({ type: String }) label = DEFAULT_THEME_LABELS.label;
 
   /** Show the active scheme's name next to the icon (hidden below `xl`). */
   @property({ type: Boolean, attribute: 'show-label' }) showLabel = false;

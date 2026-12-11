@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import { cx } from '../../core/utils.js';
 import type { ActionDescriptor } from '../../core/types.js';
@@ -343,7 +343,7 @@ export class LiaCodeBlock extends LiaElement {
 
     return html`<pre
       class=${cx('lia-code', numbered && 'lia-code-numbered')}
-      style=${styleMap(numbered ? { '--lia-code-gutter': `calc(${widest}ch + 1.25rem)` } : {})}
+      style=${cssStyle(numbered ? { '--lia-code-gutter': `calc(${widest}ch + 1.25rem)` } : {})}
     ><code>${lines.map((line, index) => {
       const number = numbered ? this.lineNumberOf(line, index) : null;
       return html`<span
@@ -365,7 +365,7 @@ export class LiaCodeBlock extends LiaElement {
     const strings = this.strings;
     const body = html`<div
       class=${cx('lia-code-scroll', this.wrapping && 'lia-code-wrap')}
-      style=${styleMap(this.maxHeight ? { maxHeight: this.maxHeight } : {})}
+      style=${cssStyle(this.maxHeight ? { maxHeight: this.maxHeight } : {})}
       tabindex="0"
       role="region"
       aria-label=${this.label || this.filename || this.language || 'Code'}

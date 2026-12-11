@@ -30,6 +30,14 @@ import '@liasoft/lit-ui';                      // registers all 70 elements
 import '@liasoft/lit-ui/components/table';     // or a subset
 ```
 
+With a subset, take `initTheme()`, the base classes and the shared types from
+`@liasoft/lit-ui/core`, which registers no element; the root entry registers all 70:
+
+```ts
+import { initTheme } from '@liasoft/lit-ui/core';
+import '@liasoft/lit-ui/components/layout';
+```
+
 ### Light DOM, on purpose
 
 Components render into the **light DOM**, not shadow DOM. This kit *is* Bootstrap: its
@@ -40,6 +48,27 @@ off.
 The consequence: **load `styles.css` once, globally.** There is no per-component style
 encapsulation, and your own CSS can reach kit internals — which is usually what you want
 in an admin UI, but it is a real trade-off worth knowing about.
+
+### Strict Content-Security-Policy
+
+The kit runs under a policy without `'unsafe-inline'` and without `data:` images, such as
+`default-src 'self'`. Templates never write a `style` attribute: dynamic sizes go through
+`cssStyle()` (exported from the core), which sets them through the CSSOM from the first
+render on; Lit's own `styleMap` writes its first render as a `style` attribute, which such a
+policy blocks. Use `cssStyle()` or a class in your own templates too.
+
+The published `styles.css` references Bootstrap's form, toggler and close icons as files
+under `dist/icons/` instead of the `data:` URIs Bootstrap inlines, next to the Font Awesome
+fonts in `dist/webfonts/`. Your bundler must emit them as files, not inline them again:
+
+- **Vite** inlines files below `build.assetsInlineLimit` (4 KB): set it to `0`, or to
+  `(file) => (/\.(svg|woff2)$/.test(file) ? false : undefined)`.
+- **Bun** inlines every `url()` of a CSS file as base64 (oven-sh/bun#48753); resolve these
+  files in a build plugin as external and copy them to the output yourself.
+
+A stylesheet you compile from the SCSS yourself (see [Theming](#theming)) still inlines
+Bootstrap's icons; run `node node_modules/@liasoft/lit-ui/scripts/extract-css-icons.mjs
+<your.css>` on it to move them into files as well.
 
 ---
 

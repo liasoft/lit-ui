@@ -1,7 +1,7 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { styleMap } from 'lit/directives/style-map.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import { cx, uid } from '../../core/utils.js';
 import type { IconName, SelectOption } from '../../core/types.js';
@@ -753,7 +753,7 @@ export class LiaRecordEditor extends LiaElement {
 
         <div
           class="table-responsive"
-          style=${styleMap(this.maxHeight ? { maxHeight: this.maxHeight, overflowY: 'auto' } : {})}
+          style=${cssStyle(this.maxHeight ? { maxHeight: this.maxHeight, overflowY: 'auto' } : {})}
         >
           <table class="table table-sm align-middle mb-0">
             <caption class="visually-hidden">
@@ -766,7 +766,7 @@ export class LiaRecordEditor extends LiaElement {
                     html`<th
                       scope="col"
                       class="small"
-                      style=${styleMap(column.width ? { width: column.width } : {})}
+                      style=${cssStyle(column.width ? { width: column.width } : {})}
                     >
                       ${column.label}${
                         column.required

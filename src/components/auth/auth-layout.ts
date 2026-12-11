@@ -1,6 +1,7 @@
 import { html, nothing, type TemplateResult } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { cssStyle } from '../../core/css-style.js';
 import { LiaElement } from '../../core/base-element.js';
 import type { AlertMessage, IconName, NavItem } from '../../core/types.js';
 import { cx, renderRich } from '../../core/utils.js';
@@ -8,6 +9,7 @@ import { LightSlot } from '../primitives/light-slot.js';
 import { flag } from '../layout/flag.js';
 import '../feedback/alert.js';
 import '../layout/theme-toggle.js';
+import { DEFAULT_THEME_LABELS, type ThemeToggleLabels } from '../layout/theme-toggle.js';
 
 /**
  * The centred card the sign-in pages share.
@@ -44,10 +46,10 @@ export class LiaAuthLayout extends LiaElement {
   /** Image shown above the card. */
   @property({ type: String, attribute: 'logo-src' }) logoSrc = '';
 
-  /** Accessible name of the logo. Falls back to `brand`. */
+  /** Accessible name of the logo; empty makes it decorative (the brand shows as text under it). */
   @property({ type: String, attribute: 'logo-alt' }) logoAlt = '';
 
-  /** Wordmark rendered when there is no logo — or under it, if both are set. */
+  /** Wordmark rendered on its own, or under the logo if both are set. */
   @property({ type: String }) brand = '';
 
   /** Icon rendered before `brand` when no logo image is supplied. */
@@ -87,6 +89,9 @@ export class LiaAuthLayout extends LiaElement {
   /** Accessible name of the colour-scheme switcher. */
   @property({ type: String, attribute: 'theme-label' }) themeLabel = 'Colour scheme';
 
+  /** Labels of the colour-scheme switcher, for localisation; `label` wins over `theme-label`. */
+  @property({ attribute: false }) themeLabels: ThemeToggleLabels = {};
+
   /** Card width in pixels. */
   @property({ type: Number, attribute: 'max-width' }) maxWidth = 420;
 
@@ -112,17 +117,17 @@ export class LiaAuthLayout extends LiaElement {
 
   private renderBrand(): TemplateResult | typeof nothing {
     if (!this.logoSrc && !this.brand) return nothing;
-    return html`<div class="lia-auth-brand text-center my-4">
+    return html`<div class="lia-auth-brand text-center my-4 d-flex flex-column align-items-center gap-2">
       ${this.logoSrc
         ? html`<img
             class="lia-auth-logo img-fluid"
             src=${this.logoSrc}
-            alt=${this.logoAlt || this.brand || ''}
+            alt=${this.logoAlt}
           />`
         : nothing}
-      ${this.brand && !this.logoSrc
+      ${this.brand
         ? html`<span class="h4 d-inline-flex align-items-center gap-2 mb-0">
-            ${this.brandIcon
+            ${this.brandIcon && !this.logoSrc
               ? html`<i class=${this.brandIcon} aria-hidden="true"></i>`
               : nothing}${this.brand}
           </span>`
@@ -176,10 +181,15 @@ export class LiaAuthLayout extends LiaElement {
     >
       <div class="container">
         <div class="row justify-content-center">
-          <div class="col-12 lia-auth-column" style="max-width: ${this.maxWidth}px">
+          <div class="col-12 lia-auth-column" style=${cssStyle({ maxWidth: `${this.maxWidth}px` })}>
             ${this.showThemeToggle
               ? html`<div class="lia-auth-tools d-flex justify-content-end">
-                  <lia-theme-toggle label=${this.themeLabel}></lia-theme-toggle>
+                  <lia-theme-toggle
+                    .label=${this.themeLabels.label ?? this.themeLabel}
+                    .lightLabel=${this.themeLabels.light ?? DEFAULT_THEME_LABELS.light}
+                    .darkLabel=${this.themeLabels.dark ?? DEFAULT_THEME_LABELS.dark}
+                    .autoLabel=${this.themeLabels.auto ?? DEFAULT_THEME_LABELS.auto}
+                  ></lia-theme-toggle>
                 </div>`
               : nothing}
             ${this.renderBrand()}
