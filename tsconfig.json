@@ -26,5 +26,5 @@
       "@liasoft/lit-ui/*": ["./src/*"]
     }
   },
-  "include": ["src", "demo"]
+  "include": ["src", "demo", "test", "vitest.config.ts"]
 }

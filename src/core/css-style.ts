@@ -1,5 +1,6 @@
 import { noChange } from 'lit';
-import { Directive, directive, PartType, type AttributePart, type PartInfo } from 'lit/directive.js';
+import { AsyncDirective } from 'lit/async-directive.js';
+import { directive, PartType, type AttributePart, type PartInfo } from 'lit/directive.js';
 import type { StyleInfo } from 'lit/directives/style-map.js';
 
 const IMPORTANT = ' !important';
@@ -11,8 +12,13 @@ function cssName(name: string): string {
     : name.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g, '-$&').toLowerCase();
 }
 
-class CssStyleDirective extends Directive {
+// An AsyncDirective, because Lit tells only those when a binding stops using them: when the template puts `nothing`
+// (or another value) where `cssStyle(...)` was, `disconnected()` takes the properties off again. Lit itself would not,
+// since it never committed a value for the attribute.
+class CssStyleDirective extends AsyncDirective {
   private previous = new Set<string>();
+  private element?: HTMLElement;
+  private styles: Readonly<StyleInfo> = {};
 
   constructor(partInfo: PartInfo) {
     super(partInfo);
@@ -32,14 +38,32 @@ class CssStyleDirective extends Directive {
   }
 
   override update(part: AttributePart, [styles]: [Readonly<StyleInfo>]): typeof noChange {
-    const { style } = part.element as HTMLElement;
+    this.element = part.element as HTMLElement;
+    this.styles = styles;
+    this.apply();
+    return noChange;
+  }
+
+  protected override disconnected(): void {
+    const style = this.element?.style;
+    if (!style) return;
+    for (const name of this.previous) style.removeProperty(cssName(name));
+    this.previous.clear();
+  }
+
+  protected override reconnected(): void {
+    this.apply();
+  }
+
+  private apply(): void {
+    const style = this.element!.style;
     for (const name of this.previous) {
-      if (styles[name] == null) {
+      if (this.styles[name] == null) {
         style.removeProperty(cssName(name));
         this.previous.delete(name);
       }
     }
-    for (const [name, value] of Object.entries(styles)) {
+    for (const [name, value] of Object.entries(this.styles)) {
       if (value == null) continue;
       const important = typeof value === 'string' && value.endsWith(IMPORTANT);
       style.setProperty(
@@ -49,7 +73,6 @@ class CssStyleDirective extends Directive {
       );
       this.previous.add(name);
     }
-    return noChange;
   }
 }
 

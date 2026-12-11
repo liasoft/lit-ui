@@ -57,7 +57,8 @@
     "build:demo": "vite build --mode demo",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build:lib"
+    "prepublishOnly": "npm run build:lib",
+    "test": "vitest run"
   },
   "dependencies": {
     "lit": "^3.3.0"
@@ -71,9 +72,11 @@
     "@types/bootstrap": "^5.2.10",
     "bootstrap": "^5.3.3",
     "chart.js": "^4.4.8",
+    "happy-dom": "21.0.4",
     "sass": "^1.85.1",
     "typescript": "^7.0.2",
-    "vite": "^8.2.1"
+    "vite": "^8.2.1",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=20"
