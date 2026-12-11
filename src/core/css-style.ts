@@ -40,7 +40,8 @@ class CssStyleDirective extends AsyncDirective {
   override update(part: AttributePart, [styles]: [Readonly<StyleInfo>]): typeof noChange {
     this.element = part.element as HTMLElement;
     this.styles = styles;
-    this.apply();
+    // While disconnected, only remember: reconnected() applies them, and a replacement in between leaves no trace.
+    if (this.isConnected) this.apply();
     return noChange;
   }
 

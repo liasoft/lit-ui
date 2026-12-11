@@ -46,3 +46,29 @@ describe('cssStyle', () => {
     expect(() => render(html`<div style=" ${cssStyle({ width: '1px' })}"></div>`, container)).toThrow(/only content/);
   });
 });
+
+describe('cssStyle while disconnected', () => {
+  it('leaves nothing behind when replaced by nothing while the tree is disconnected', () => {
+    const container = document.createElement('div');
+    document.body.append(container);
+    const draw = (value: unknown) => render(html`<div style=${value}></div>`, container);
+    const root = draw(cssStyle({ display: 'none' }));
+    root.setConnected(false);
+    draw(cssStyle({ display: 'none' }));
+    draw(nothing);
+    root.setConnected(true);
+    expect(container.querySelector('div')!.style.getPropertyValue('display')).toBe('');
+  });
+
+  it('applies the styles given while disconnected once the tree reconnects', () => {
+    const container = document.createElement('div');
+    document.body.append(container);
+    const draw = (value: unknown) => render(html`<div style=${value}></div>`, container);
+    const root = draw(cssStyle({ width: '5px' }));
+    root.setConnected(false);
+    draw(cssStyle({ width: '9px' }));
+    expect(container.querySelector('div')!.style.getPropertyValue('width')).toBe('');
+    root.setConnected(true);
+    expect(container.querySelector('div')!.style.getPropertyValue('width')).toBe('9px');
+  });
+});
