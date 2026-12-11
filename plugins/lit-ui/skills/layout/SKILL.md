@@ -32,7 +32,7 @@ page composition used by `covdbg-license`:
   Prefer `lia-stat-row`, `lia-key-value`, `lia-badge` / `renderBadge` and descriptor
   actions over custom metric cards, status chips and button styles. Editors such
   as `lia-log-viewer` already own their frame; do not put another card around them.
-- Use `lia-auth-layout` for authentication screens outside the shell. Choose a
+- Use `lia-auth-layout` (registered by this family and by `auth`) for authentication screens outside the shell. Choose a
   supplied auth form or a `lia-form` for application-specific credentials.
 
 This small two-page example includes the shell lifecycle and routing contracts.
