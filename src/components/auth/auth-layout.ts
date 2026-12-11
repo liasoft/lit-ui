@@ -46,7 +46,7 @@ export class LiaAuthLayout extends LiaElement {
   /** Image shown above the card. */
   @property({ type: String, attribute: 'logo-src' }) logoSrc = '';
 
-  /** Accessible name of the logo. Falls back to `brand`. */
+  /** Accessible name of the logo; empty makes it decorative (the brand shows as text under it). */
   @property({ type: String, attribute: 'logo-alt' }) logoAlt = '';
 
   /** Wordmark rendered on its own, or under the logo if both are set. */
