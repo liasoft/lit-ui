@@ -15,6 +15,7 @@ import { initTheme } from '@liasoft/lit-ui';
 initTheme();
 import '@liasoft/lit-ui';              // registers all 70 elements
 // or a subset: import '@liasoft/lit-ui/components/table';
+// with a subset, take initTheme(), base classes and types from '@liasoft/lit-ui/core' (registers nothing)
 ```
 
 **Light DOM, on purpose.** No shadow roots anywhere: Bootstrap's stylesheet, utility classes and JS plugins (Collapse, Dropdown, Modal, Popover) must see the rendered markup. Consequences: the stylesheet is loaded once globally, Bootstrap classes work inside every component, and the host page's CSS reaches kit internals. Do not attach shadow roots around kit elements or expect style encapsulation.

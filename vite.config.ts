@@ -56,6 +56,7 @@ export default defineConfig(({ mode }) => {
           // defined once no matter how many entries a consumer imports.
           entry: {
             'liasoft-lit-ui': resolve(__dirname, 'src/index.ts'),
+            core: resolve(__dirname, 'src/core/index.ts'),
             ...Object.fromEntries(
               FAMILIES.map((family) => [
                 `components/${family}`,

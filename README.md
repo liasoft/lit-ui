@@ -30,6 +30,14 @@ import '@liasoft/lit-ui';                      // registers all 70 elements
 import '@liasoft/lit-ui/components/table';     // or a subset
 ```
 
+With a subset, take `initTheme()`, the base classes and the shared types from
+`@liasoft/lit-ui/core`, which registers no element; the root entry registers all 70:
+
+```ts
+import { initTheme } from '@liasoft/lit-ui/core';
+import '@liasoft/lit-ui/components/layout';
+```
+
 ### Light DOM, on purpose
 
 Components render into the **light DOM**, not shadow DOM. This kit *is* Bootstrap: its
